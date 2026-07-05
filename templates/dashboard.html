@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %} Dashboard {% endblock %}
+{% block content %}
+
+<div class="container" style="margin-top: 110px;">
+    <h3 class="mb-4 text-success-emphasis">Dashboard</h3>
+
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h6>Total Collected</h6>
+                    <h3>KES {{ "{:,.0f}".format(total_collected) }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h6>Total Outstanding</h6>
+                    <h3>KES {{ "{:,.0f}".format(total_outstanding) }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h6>Paid Tenants</h6>
+                    <h3>{{ paid_count }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-dark">
+                <div class="card-body">
+                    <h6>Overdue Tenants</h6>
+                    <h3>{{ overdue_count }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <p>Quick links:</p>
+        <a href="/reports" class="btn btn-info">View Full Reports</a>
+        <a href="/features" class="btn btn-info">Check Vacancies</a>
+    </div>
+</div>
+
+{% endblock %}

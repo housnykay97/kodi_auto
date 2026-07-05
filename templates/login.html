@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %} Login {% endblock %}
+{% block content %}
+
+    <style>
+        .login-wrap {
+            min-height: calc(100vh - 56px);
+            /* adjust for navbar height */
+            background: url("{{ url_for('static',filename='images/pexels-sela-22-2162507933-38269597.jpg' ) }}") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .login-box h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .login-box input[type="text"],
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            outline: none;
+        }
+
+        .login-box input::placeholder {
+            color: #6f7070;
+        }
+
+        .btn-signin {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            background: #ffe9c6;
+            color: #333;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-signin:hover {
+            background: #ffd8a6;
+        }
+
+    </style>
+
+    <div class="login-wrap">
+        <form class="login-box" method="post" action="/login">
+            {{ form.hidden_tag() if form }} {# for Flask-WTF CSRF #}
+            <h5 class="text-success-emphasis" style="margin-top: 20px; font-size: xx-large;">Welcome back!</h5>
+            <p>Log in to your account</p>
+            
+            <input type="email" name="email" required placeholder="Email Address" class="form-control w-100" id="exampleInputEmail1"
+                    aria-describedby="emailHelp">  
+            <input type="password" name="password" placeholder="Password" required class="form-control w-100" id="exampleInputPassword1">
+          
+            <button type="submit" class="btn btn-signin">SIGN IN</button>
+            <p>Don't have an account? <a class="text-success-emphasis" href="/register">Sign up</a> </p>
+        </form>
+    </div>
+
+
+    {% endblock %}

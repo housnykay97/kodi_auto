@@ -1,0 +1,602 @@
+{% extends 'base.html' %}
+{% block title %} Home {% endblock %}
+{% block content %}
+
+
+<header class="hero-section">
+    <div class="container-fluid p-0">
+        <div id="kodiAutoCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide-to="3"
+                    aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide-to="4"
+                    aria-label="Slide 5"></button>
+                <button type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide-to="5"
+                    aria-label="Slide 6"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="3000">
+                    <img src="/static/images/huy-nguyen-9vvp_nuVaJk-unsplash.jpg" class="d-block w-100"
+                        alt="Property View 1">
+                    <div class="carousel-caption d-none d-md-block h-75 top-0">
+                        <div class="col-lg-8 text-start pt-4">
+                            <p class="mb-2 d-inline-block">
+                                <span
+                                    class="badge bg-dark bg-opacity-50 text-white tracking-widest px-3 py-2 text-uppercase fs-7"
+                                    style="letter-spacing: 2px;">
+                                    Explore Openings
+                                </span>
+                            </p>
+                            <h1 class="display-4 mb-4 carousel-text-shadow">Automate Your Property Management Workflow
+                            </h1>
+                            <div class="d-flex gap-3">
+                                <a href="/register" class="btn btn-terracotta">START FREE</a>
+                                <a href="/register" class="btn btn-light">LEARN MORE</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="/static/images/melrose-by-the-lake-43vHzsfrmxk-unsplash.jpg" class="d-block w-100"
+                    alt="Property View 2">
+                <div class="carousel-caption d-none d-md-block h-75 top-0">
+                    <div class="col-lg-8 text-start pt-4">
+                        <p class="mb-2 d-inline-block">
+                            <span
+                                class="badge bg-dark bg-opacity-50 text-white tracking-widest px-3 py-2 text-uppercase fs-7"
+                                style="letter-spacing: 2px;">
+                                Financial Clarity
+                            </span>
+                        </p>
+                        <h1 class="display-4 mb-4 carousel-text-shadow">Maximize Your Cash Flow with Real-Time Analytics
+                        </h1>
+                        <div class="d-flex gap-3">
+                            <a href="/register" class="btn btn-terracotta">REGISTER</a>
+                            <a href="#" class="btn btn-light">DISCOVER MORE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="/static/images/caroline-badran-LCzQE5dOGrk-unsplash.jpg" class="d-block w-100"
+                    alt="Property View 3">
+                <div class="carousel-caption d-none d-md-block h-75 top-0">
+                    <div class="col-lg-8 text-start pt-4">
+                        <p class="mb-2 d-inline-block">
+                            <span
+                                class="badge bg-dark bg-opacity-50 text-white tracking-widest px-3 py-2 text-uppercase fs-7"
+                                style="letter-spacing: 2px;">
+                                Seamless Operations
+                            </span>
+                        </p>
+                        <h1 class="display-4 mb-4 carousel-text-shadow">Minimize Vacancies & Automate Your Invoicing
+                            Pipeline</h1>
+                        <div class="d-flex gap-3">
+                            <a href="/register" class="btn btn-terracotta">FREE TRACKING</a>
+                            <a href="#" class="btn btn-light">LEARN MORE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="/static/images/home11.avif" class="d-block w-100" alt="Property View 4">
+                <div class="carousel-caption d-none d-md-block h-75 top-0">
+                    <div class="col-lg-8 text-start pt-4">
+                        <p class="mb-2 d-inline-block">
+                            <span
+                                class="badge bg-dark bg-opacity-50 text-white tracking-widest px-3 py-2 text-uppercase fs-7"
+                                style="letter-spacing: 2px;">
+                                Frictionless Onboarding
+                            </span>
+                        </p>
+                        <h1 class="display-4 mb-4 carousel-text-shadow">Smart Digital Leases for Modern Property
+                            Managers</h1>
+                        <div class="d-flex gap-3">
+                            <a href="/register" class="btn btn-terracotta">SIGN UP FREE</a>
+                            <a href="#" class="btn btn-light">LEARN MORE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="/static/images/home6.jpeg" class="d-block w-100" alt="Property View 5">
+                <div class="carousel-caption d-none d-md-block h-75 top-0">
+                    <div class="col-lg-8 text-start pt-4">
+                        <p class="mb-2 d-inline-block">
+                            <span
+                                class="badge bg-dark bg-opacity-50 text-white tracking-widest px-3 py-2 text-uppercase fs-7"
+                                style="letter-spacing: 2px;">
+                                Complete Control
+                            </span>
+                        </p>
+                        <h1 class="display-4 mb-4 carousel-text-shadow">Track Your Entire Property Portfolio from One
+                            Dashboard</h1>
+                        <div class="d-flex gap-3">
+                            <a href="/register" class="btn btn-terracotta">EXPLORE PANEL</a>
+                            <a href="#" class="btn btn-light">VIEW PLANS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="/static/images/home10.jpg" class="d-block w-100" alt="Property View 6">
+                <div class="carousel-caption d-none d-md-block h-75 top-0">
+                    <div class="col-lg-8 text-start pt-4">
+                        <p class="mb-2 d-inline-block">
+                            <span
+                                class="badge bg-dark bg-opacity-50 text-white tracking-widest px-3 py-2 text-uppercase fs-7"
+                                style="letter-spacing: 2px;">
+                                Growth Tier
+                            </span>
+                        </p>
+                        <h1 class="display-4 mb-4 carousel-text-shadow">Built to Scale Small Business Portfolios
+                            Smoothly</h1>
+                        <div class="d-flex gap-3">
+                            <a href="/register" class="btn btn-terracotta">GO PRO NOW</a>
+                            <a href="#" class="btn btn-light">COMPARE PLANS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#kodiAutoCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<section class="lower-section" style="background-color: var(--warm-cream);">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-12">
+                <h2 class="text-uppercase text-center fw-bold mb-3 text-sage"
+                    style="letter-spacing: 0.5px; font-family: 'Montserrat', sans-serif;">
+                    Maximize Your Cash Flow & <br> Minimize Vacancies
+                </h2>
+            </div>
+            <div class="col-lg-12">
+                <p class="text-muted mb-0 lead" style="font-family: 'Inter', sans-serif; line-height: 1.6;">
+                    Streamline your entire property workflow from a single workspace dashboard. Simplifying your rental
+                    business through seamless automation and reliable property management solutions tailored for modern
+                    landlords.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="gallery-card border-0 shadow-sm"
+                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=compress&cs=tinysrgb&w=600"
+                        alt="Financial Analytics Dashboard" class="img-fluid w-100"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="p-3 text-center">
+                        <h4 class="fw-bold text-uppercase small tracking-wider mb-2"
+                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Real-Time Financials</h4>
+                        <p class="small text-danger-emphasis mb-0">Monitor cash flow variables and deposit metrics
+                            instantly.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gallery-card border-0 shadow-sm"
+                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=compress&cs=tinysrgb&w=600"
+                        alt="Modern Managed Building Structure" class="img-fluid w-100"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="p-3 text-center">
+                        <h5 class="fw-bold text-uppercase small tracking-wider mb-2"
+                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Dynamic Provisions</h5>
+                        <p class="small text-danger-emphasis mb-0">Track active unit structures and vacancy states
+                            dynamically.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gallery-card border-0 shadow-sm"
+                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=compress&cs=tinysrgb&w=600"
+                        alt="Sleek Mobile Tenant Workspace App" class="img-fluid w-100"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="p-3 text-center">
+                        <h5 class="fw-bold text-uppercase small tracking-wider mb-2"
+                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Tenant Onboarding</h5>
+                        <p class="small text-danger-emphasis mb-0">Frictionless digital lease distribution and link
+                            delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<div class="container floating-badge-container">
+    <div class="row justify-content-center g-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="badge-card d-flex flex-column align-items-center">
+                <i class="bi bi-patch-check text-muted fs-3 mb-2"></i>
+                <div class="fw-bold tracking-wide">Best Quality</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="badge-card d-flex flex-column align-items-center">
+                <i class="bi bi-gear-wide-connected text-muted fs-3 mb-2"></i>
+                <div class="fw-bold tracking-wide">Expert Implementation</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="badge-card d-flex flex-column align-items-center">
+                <i class="bi bi-headset text-muted fs-3 mb-2"></i>
+                <div class="fw-bold tracking-wide">Technical Support</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="steps-section" id="steps">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-uppercase tracking-widest text-white small mb-2">Platform Pipeline</p>
+            <h2 class="text-uppercase fw-bold text-sage">How It Works</h2>
+            <div class="mx-auto" style="width: 50px; height: 3px; background-color: var(--sage-green);"></div>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="step-card">
+                    <div class="step-number-badge">1</div>
+                    <h4 class="step-title mb-3">List Your Properties</h4>
+                    <p class="small text-muted mb-0">Add your property details, units, monthly rent rates, and deposit
+                        configurations dynamically via your dashboard panel.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="step-card">
+                    <div class="step-number-badge">2</div>
+                    <h4 class="step-title mb-3">Onboard Tenants</h4>
+                    <p class="small text-muted mb-0">Send a unique link to incoming occupants where they can inspect
+                        lease agreements online and schedule moving days smoothly.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="step-card">
+                    <div class="step-number-badge">3</div>
+                    <h4 class="step-title mb-3">Collect Revenue</h4>
+                    <p class="small text-muted mb-0">Sit back as kodiAuto handles automated
+                        invoice dispatches, logs bank reconciliation files, monitors late fees, and sends digital
+                        instant SMS receipts.</p>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-2">
+                <a href="/register" class="btn btn-lg btn-danger flicker-btn">
+                    Get Started Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<hr class="my-2 text-muted opacity-25">
+
+<!-- INTEGRATIONS & TENANT PORTAL PREVIEW -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <!-- Part A: Integration Grid -->
+        <div class="text-center mb-5">
+            <h3 class="fw-bold text-sage text-uppercase">Local Financial Systems</h3>
+            <p class="text-muted">No more manual tracking. We connect directly to the platforms your tenants use daily.
+            </p>
+            <div class="row justify-content-center align-items-center g-4 mt-3 opacity-75">
+                <div class="col-6 col-md-3 fw-bold text-success fs-4">M-PESA <span class="text-dark fs-6">STK
+                        Push</span></div>
+                <div class="col-6 col-md-3 fw-bold text-danger fs-4">EQUITY <span class="text-dark fs-6">API</span>
+                </div>
+                <div class="col-6 col-md-3 fw-bold text-primary fs-4">KCB <span class="text-dark fs-6">Bank Feeds</span>
+                </div>
+                <div class="col-6 col-md-3 fw-bold text-warning fs-4">SMS <span class="text-dark fs-6">Gateways</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-5 text-muted opacity-25">
+
+        <!-- Part B: Tenant Experience Section -->
+        <div class="row align-items-center py-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <span class="badge text-uppercase mb-2" style="background-color: #EEDAD1; color: #D36B45;">Tenant
+                    Experience</span>
+                <h3 class="fw-bold mb-3 text-success-emphasis">A Frictionless Portal For Your Tenants</h3>
+                <p class="text-muted">Happy tenants stay longer. Give your occupants a dedicated web portal designed for
+                    effortless local payments and requests.</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="text-success me-2">✔</i> 1-Click Rent payment via M-Pesa automated
+                        prompts</li>
+                    <li class="mb-2"><i class="text-success me-2">✔</i> Access and download water bill & rent receipts
+                        via SMS/PDF</li>
+                    <li class="mb-2"><i class="text-success me-2">✔</i> Log maintenance tickets directly to the
+                        caretaker dashboard</li>
+                </ul>
+            </div>
+            <div class="col-md-6 text-center">
+                <!-- Simple placeholder frame mimicking a modern phone dashboard view -->
+                <div class="p-4 bg-light rounded-4 shadow-sm border mx-auto" style="max-width: 320px;">
+                    <div class="bg-dark text-white rounded p-2 mb-3 text-start small">kodiAuto Tenant Hub</div>
+                    <div class="card p-3 mb-2 text-start border-0 shadow-xs">
+                        <small class="text-muted">Current Invoice</small>
+                        <h5 class="fw-bold mb-0 text-danger">Ksh 24,500 <span class="fs-6 text-muted font-normal">(Rent
+                                + Water)</span></h5>
+                    </div>
+                    <button class="btn w-100 text-white fw-bold shadow-sm py-2" style="background-color: #D36B45;">PAY
+                        NOW VIA M-PESA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-uppercase tracking-widest carousel-text-shadow text-success fw-bold small mb-2">Platform
+                Plans</p>
+            <h2 class="text-uppercase fw-bold">Simple, Scalable Pricing</h2>
+            <div class="mx-auto" style="width: 50px; height: 3px; background-color: var(--terracotta);"></div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="price-card">
+                    <h4 class="fw-bold text-uppercase small tracking-wider text-muted">Starter</h4>
+                    <div class="price-amount text-danger-emphasis">Free</div>
+                    <p class="text-muted small mb-4">Perfect for independent landlords testing out digital tracking
+                        variables.</p>
+                    <ul class="list-unstyled text-start d-flex flex-column gap-3 small text-muted mb-5">
+                        <li><i class="bi bi-check2 text-success me-2"></i> Track up to 3 Active Units</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Basic Digital Lease Templates</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Manual Rent Recording</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Email Support</li>
+                        <li class="text-decoration-line-through"><i class="bi bi-x text-danger me-2"></i> M-Pesa
+                            Integration</li>
+                        <li class="text-decoration-line-through"><i class="bi bi-x text-danger me-2"></i> Automated
+                            Reminders</li>
+                    </ul>
+                    <a href="/register" class="btn btn-outline-dark w-100 text-uppercase py-2 small fw-bolder">Get
+                        Started</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="price-card featured">
+                    <div class="featured-label text-uppercase">Most Popular</div>
+                    <h4 class="fw-bold text-uppercase small tracking-wider text-muted">Growth Tier</h4>
+                    <div class="price-amount" style="font-size: 2.3rem;">Ksh 3,500<span
+                            style="font-size: 1rem; font-weight: normal;">/mo</span></div>
+                    <p class="text-muted small mb-4">Engineered fully for rising small business managers looking to
+                        scale properties smoothly.</p>
+                    <ul class="list-unstyled text-start d-flex flex-column gap-3 small text-muted mb-5">
+                        <li><i class="bi bi-check2 text-success me-2"></i> <strong>Up to 25 Managed Units</strong></li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Automated Invoice & Pay Rent system</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> SMS Late Rent Reminders</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Customized Financial Reports</li>
+                        <li class="text-decoration-line-through"><i class="bi bi-x text-danger me-2"></i>
+                            Multi-Property Admins</li>
+                    </ul>
+                    <a href="/register" class="btn btn-terracotta w-100 text-uppercase py-2 small fw-bold">Go Pro</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="price-card featured">
+                    <h4 class="fw-bold text-uppercase small tracking-wider text-muted">Business</h4>
+                    <div class="price-amount" style="font-size: 2.3rem;">Ksh 9,500<span
+                            style="font-size: 1rem; font-weight: normal;">/mo</span></div>
+                    <p class="text-muted small mb-4">Built for agencies managing 26-100 units across multiple
+                        properties.</p>
+                    <ul class="list-unstyled text-start d-flex flex-column gap-3 small text-muted mb-5">
+                        <li><i class="bi bi-check2 text-success me-2"></i> <strong>Up to 100 Managed Units</strong></li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Everything in Growth +</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> M-Pesa + Card Payments Integration</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Multi-User Staff Accounts</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Maintenance + Work Order Tracking</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Priority Support + Onboarding</li>
+                    </ul>
+                    <a href="/register" class="btn btn-terracotta w-100 text-uppercase py-2 small fw-bold">Scale Up</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center mt-2">
+            <a href="{{ url_for('pricing') }}" class="btn btn-lg btn-success flicker-btn">
+                More Pricing Options
+            </a>
+        </div>
+
+    </div>
+    </div>
+</section>
+
+<!-- kodiAuto Branding Theme -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 text-sage">Who Can Use kodiAuto</h2>
+
+        <div class="row">
+            <!-- Card 1 -->
+            <div class="col-12 col-md-4 mb-4 bg-success-subtle">
+                <div class="card h-100 p-4 text-center gallery-card shadow-sm border-0">
+                    <i class="fas fa-user text-success mb-3" style="font-size: 2rem;"></i>
+                    <h5>Individual Landlords</h5>
+                    <p>Manage a few units or many — track rent, leases & maintenance effortlessly.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-12 col-md-4 mb-4">
+                <div class="card h-100 p-4 text-center gallery-card shadow-sm border-0">
+                    <i class="fas fa-building text-success mb-3" style="font-size: 2rem;"></i>
+                    <h5>Property Managers</h5>
+                    <p>Oversee portfolios — centralize communications, billing & reporting.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-12 col-md-4 mb-4  bg-success-subtle">
+                <div class="card h-100 p-4 text-center gallery-card shadow-sm border-0">
+                    <i class="fas fa-handshake text-success mb-3" style="font-size: 2rem;"></i>
+                    <h5>Real Estate Agencies</h5>
+                    <p>Offer value-added services — bulk onboarding & branded reports.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-12 col-md-4 mb-4  bg-success-subtle">
+                <div class="card h-100 p-4 text-center gallery-card shadow-sm border-0">
+                    <i class="fas fa-globe text-success mb-3" style="font-size: 2rem;"></i>
+                    <h5>Diaspora Landlords</h5>
+                    <p>Stay in control from abroad with real-time dashboards & alerts.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-12 col-md-4 mb-4">
+                <div class="card h-100 p-4 text-center gallery-card shadow-sm border-0">
+                    <i class="fas fa-home text-success mb-3" style="font-size: 2rem;"></i>
+                    <h5>Homeowners with Rentals</h5>
+                    <p>Turn extra rooms into income — bookings, payments & contracts.</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="col-12 col-md-4 mb-4  bg-success-subtle">
+                <div class="card h-100 p-4 text-center gallery-card shadow-sm border-0">
+                    <i class="fas fa-tools text-success mb-3" style="font-size: 2rem;"></i>
+                    <h5>Facility Managers</h5>
+                    <p>Coordinate teams, log service requests & monitor SLAs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ SECTION -->
+<section class="py-5 bg-white border-top">
+    <div class="container" style="max-width: 800px;">
+        <h3 class="fw-bold text-center text-sage mb-5">Frequently Asked Questions</h3>
+        <div class="accordion accordion-flush" id="kodiAutoFaq">
+
+            <!-- Item 1 -->
+            <div class="accordion-item border-bottom py-2">
+                <h2 class="accordion-header" id="faq-headingOne">
+                    <button class="accordion-button collapsed fw-bold bg-white text-dark shadow-none" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq-collapseOne" aria-expanded="false"
+                        aria-controls="faq-collapseOne">
+                        Is kodiAuto rental software compliant with Kenyan regulations?
+                    </button>
+                </h2>
+                <div id="faq-collapseOne" class="accordion-collapse collapse" aria-labelledby="faq-headingOne"
+                    data-bs-parent="#kodiAutoFaq">
+                    <div class="accordion-body text-muted">
+                        Yes! It is fully compliant with Kenya’s Data Protection Act and supports M-Pesa Paybill
+                        integrations.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item2 -->
+            <div class="accordion-item border-bottom py-2">
+                <h2 class="accordion-header" id="faq-Item2">
+                    <button class="accordion-button collapsed fw-bold bg-white text-dark shadow-none" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq-collapseItem2" aria-expanded="false"
+                        aria-controls="faq-collapseItem2">
+                        Does kodiAuto handle water bill calculations dynamically?
+                    </button>
+                </h2>
+                <div id="faq-collapseItem2" class="accordion-collapse collapse" aria-labelledby="faq-Item2"
+                    data-bs-parent="#kodiAutoFaq">
+                    <div class="accordion-body text-muted">
+                        Yes. Managers can easily input water sub-meter consumption numbers per unit. The platform
+                        automatically breaks down water tokens or bills, aggregates them, and appends them cleanly into
+                        the tenant’s monthly invoice statement.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="accordion-item border-bottom py-2">
+                <h2 class="accordion-header" id="faq-headingTwo">
+                    <button class="accordion-button collapsed fw-bold bg-white text-dark shadow-none" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq-collapseTwo" aria-expanded="false"
+                        aria-controls="faq-collapseTwo">
+                        How secure are M-Pesa transactions processed through the portal?
+                    </button>
+                </h2>
+                <div id="faq-collapseTwo" class="accordion-collapse collapse" aria-labelledby="faq-headingTwo"
+                    data-bs-parent="#kodiAutoFaq">
+                    <div class="accordion-body text-muted">
+                        We leverage Safaricom's official secure Daraja API protocols. Our system only issues secure STK
+                        Push authorization requests directly to the tenant's device; we never capture, record, or store
+                        any client PIN details.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="accordion-item border-bottom py-2">
+                <h2 class="accordion-header" id="faq-headingThree">
+                    <button class="accordion-button collapsed fw-bold bg-white text-dark shadow-none" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq-collapseThree" aria-expanded="false"
+                        aria-controls="faq-collapseThree">
+                        Can I export accounting records ready for monthly tax filing?
+                    </button>
+                </h2>
+                <div id="faq-collapseThree" class="accordion-collapse collapse" aria-labelledby="faq-headingThree"
+                    data-bs-parent="#kodiAutoFaq">
+                    <div class="accordion-body text-muted">
+                        Absolutely. With one click, you can pull complete, formatted financial ledger sheets that
+                        calculate total collections, expenses, and structural withholding metrics, making Monthly Rental
+                        Income (MRI) tracking a breeze.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="accordion-item border-bottom py-2">
+                <h2 class="accordion-header" id="faq-headingFour">
+                    <button class="accordion-button collapsed fw-bold bg-white text-dark shadow-none" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq-collapseFour" aria-expanded="false"
+                        aria-controls="faq-collapseFour">
+                        Do you offer onboarding and training?
+                    </button>
+                </h2>
+                <div id="faq-collapseFour" class="accordion-collapse collapse" aria-labelledby="faq-headingFour"
+                    data-bs-parent="#kodiAutoFaq">
+                    <div class="accordion-body text-muted">
+                        Yes. We provide assisted setup, data import templates, and live training.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

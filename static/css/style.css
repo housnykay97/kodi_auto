@@ -1,0 +1,363 @@
+:root {
+    --sage-green: #6E8E6C;
+    --warm-cream: #FAF7F2;
+    --dark-charcoal: #2B2B2B;
+    --terracotta: #D27D4C;
+}
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--warm-cream);
+    color: var(--dark-charcoal);
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+
+/* Custom Navbar Styling to blend with image setup */
+.custom-navbar {
+    background-color: rgba(43, 43, 43, 0.95) !important;
+    backdrop-filter: blur(5px);
+}
+
+
+/* Hero Background Setup */
+.hero-carousel {
+    height: 60vh;
+    overflow: hidden;
+}
+
+.hero-carousel .carousel-item {
+    height: 60vh;
+}
+
+.hero-carousel .carousel-item img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-carousel .carousel-caption {
+    bottom: 20%;
+}
+
+.carousel-text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+
+.btn-terracotta {
+    background-color: var(--terracotta) !important;
+    color: white;
+    font-weight: bolder;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+}
+
+.btn-terracotta:hover {
+    background-color: #b96a3e !important;
+    color: white;
+}
+
+.btn-light {
+    border: 2px solid #ffffff;
+    color: #b20202;
+    font-weight: bolder;
+    padding: 10px 24px;
+    border-radius: 6px;
+}
+
+.btn-light:hover {
+    background-color: #ffffff;
+    color: #f00303;
+}
+
+
+/* The text-sage/maximize your cashflow */
+.text-sage {
+    color: #fc7932;
+}
+
+.gallery-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+
+/* Floating Badges Seam Adjustment */
+.floating-badge-container {
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+}
+
+.badge-card {
+    background-color: #FAF7F2;
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+
+/* Lower Grid Setup */
+.lower-section {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+.gallery-img {
+    border-radius: 16px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+
+/* How It Works Section Styling/the steps */
+.steps-section {
+    background-color: #ffffff;
+    padding: 80px 0;
+}
+
+.step-card {
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.step-number-badge {
+    width: 50px;
+    height: 50px;
+    background-color: var(--warm-cream);
+    color: var(--dark-charcoal);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.step-card:hover .step-number-badge {
+    background-color: var(--sage-green);
+    color: #ffffff;
+}
+
+.step-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    color: var(--dark-charcoal);
+}
+
+
+/* Pricing Section Styling */
+.pricing-section {
+    background-color: var(--warm-cream);
+    padding: 80px 0;
+}
+
+.price-card {
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: border-color 0.3s ease;
+}
+
+.price-card.featured {
+    border-color: var(--terracotta);
+    position: relative;
+    transform: scale(1.03);
+}
+
+.featured-label {
+    background: var(--terracotta);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.price-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark-charcoal);
+    margin: 20px 0;
+}
+
+.flicker-btn {
+    animation: flicker 2s infinite;
+    font-weight: bold;
+}
+
+@keyframes flicker {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+
+/* Footer Styling */
+.custom-footer {
+    background-color: var(--dark-charcoal);
+    color: #ffffff;
+    padding: 60px 0 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--terracotta);
+}
+
+/* Base style for icons */
+.social-icon {
+    color: rgb(246, 245, 245);
+    transition: color 0.3s ease;
+    /* Makes the transition smooth */
+}
+
+/* Hover effect */
+.social-icon:hover {
+    color: var(--terracotta);
+}
+
+/* Target the container of your icons to add spacing */
+.social-icons-container {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.footer-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+
+/* Vacancies Layout Page Wrapper */
+.vacancies-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.vacancies-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.vacancies-header h1 {
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-top: 0.5rem;
+}
+
+.vacancies-header .sub-tag {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #777777;
+}
+
+/* Filter Bar Setup */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 3rem;
+    align-items: center;
+}
+
+.filter-input {
+    flex: 2;
+    min-width: 200px;
+    padding: 10px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    outline: none;
+}
+
+.filter-select {
+    flex: 1;
+    min-width: 150px;
+    padding: 10px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background-color: white;
+}
+
+
+/* Custom Terracotta Styling Accents */
+.bg-terracotta {
+    background-color: #c85a32 !important;
+}
+
+.btn-terracotta {
+    background-color: #c85a32;
+    color: #fff;
+}
+
+.btn-terracotta:hover {
+    background-color: #a44623;
+    color: #fff;
+}
+
+.link-terracotta {
+    color: #c85a32;
+    transition: color 0.2s;
+}
+
+.link-terracotta:hover {
+    color: #a44623;
+}
+
+.tracking-wider {
+    letter-spacing: 1px;
+}

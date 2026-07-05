@@ -1,0 +1,8 @@
+{
+  "name": "kodiauto",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python main.py",
+    "migrate": "python database.py"
+  }
+}

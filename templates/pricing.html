@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block title %} Pricing Options {% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center my-5">
+            <h1 class="fw-bold text-success-emphasis text-uppercase">Choose Your Plan</h1>
+            <p class="text-muted">Scale from 3 units to unlimited. Cancel anytime.</p>
+        </div>
+
+        <!-- Pricing Cards - Same 4 as homepage -->
+        <div class="row g-4 justify-content-center mb-5">
+            <!-- Copy the 4 cards from previous message here -->
+            <!-- STARTER, GROWTH, BUSINESS, ENTERPRISE -->
+        </div>
+
+        <!-- COMPARISON TABLE -->
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Compare All Features</h2>
+            <div class="mx-auto" style="width: 50px; height: 3px; background-color: var(--terracotta);"></div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-start" style="width: 25%;">Feature</th>
+                        <th>
+                            <h5 class="fw-bold mb-0">Starter</h5>
+                            <small class="text-muted">Free</small>
+                        </th>
+                        <th class="bg-success bg-opacity-10">
+                            <h5 class="fw-bold mb-0">Growth</h5>
+                            <small class="text-muted">Ksh 3,500/mo</small>
+                            <span class="badge bg-success">Most Popular</span>
+                        </th>
+                        <th class="bg-warning bg-opacity-10">
+                            <h5 class="fw-bold mb-0">Business</h5>
+                            <small class="text-muted">Ksh 9,500/mo</small>
+                        </th>
+                        <th class="bg-danger bg-opacity-10">
+                            <h5 class="fw-bold mb-0">Enterprise</h5>
+                            <small class="text-muted">Custom</small>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-secondary">
+                        <td colspan="5" class="text-start fw-bold">CORE PROPERTY MANAGEMENT</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Managed Units</td>
+                        <td>Up to 3</td>
+                        <td>Up to 25</td>
+                        <td>Up to 100</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Properties</td>
+                        <td>1</td>
+                        <td>3</td>
+                        <td>10</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Staff Accounts</td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td>1 Admin</td>
+                        <td>Up to 5</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    
+                    <tr class="table-secondary">
+                        <td colspan="5" class="text-start fw-bold">PAYMENTS & BILLING</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Automated Invoices</td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">M-Pesa PayBill Integration</td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Online Card Payments</td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">SMS + WhatsApp Reminders</td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                    </tr>
+
+                    <tr class="table-secondary">
+                        <td colspan="5" class="text-start fw-bold">REPORTS & SUPPORT</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Financial Reports</td>
+                        <td>Basic</td>
+                        <td>Standard</td>
+                        <td>Advanced + Export</td>
+                        <td>Custom + API</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Maintenance Tracking</td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-x text-danger"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                        <td><i class="bi bi-check2 text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">Support</td>
+                        <td>Email</td>
+                        <td>Email + Chat</td>
+                        <td>Priority</td>
+                        <td>Dedicated + 24/7</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        <td><a href="/register" class="btn btn-outline-dark w-100">Get Started</a></td>
+                        <td><a href="/register" class="btn btn-terracotta w-100">Go Pro</a></td>
+                        <td><a href="/register" class="btn btn-outline-dark w-100">Scale Up</a></td>
+                        <td><a href="/contact" class="btn btn-outline-dark w-100">Contact Sales</a></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="text-center mt-4 text-muted small">
+            * All plans include SSL security, data backup, and mobile access. VAT 16% not included.
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
