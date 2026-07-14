@@ -361,3 +361,8 @@ h3,
 .tracking-wider {
     letter-spacing: 1px;
 }
+
+
+.billing-toggle .btn { border-radius: 50px; }
+.billing-toggle .btn.active { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+.save-badge { font-size: 0.7rem; background: #f505b1; color: #f6f9f7; padding: 4px 10px; border-radius: 12px; }

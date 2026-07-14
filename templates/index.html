@@ -3,6 +3,127 @@
 {% block content %}
 
 
+
+<!-- PAIN POINT CTA BLOCK -->
+<section class="py-5" style="background: plum; margin-top: 70px;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h2 class="fw-bold display-6 mb-3">
+                    Are you tired of manual recording, tracking, and rent collection?
+                </h2>
+                <p class="lead text-muted mb-4">
+                    Try out <span class="text-success-emphasis fw-bold">KodiAuto</span>.
+                    We help landlords and property managers automate rent, track tenants,
+                    and get paid on time — all from your phone.
+                </p>
+                <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg fw-bold text-uppercase me-3">
+                    Register Now
+                </a>
+                <a href="{{ url_for('pricing') }}" class="btn btn-outline-dark btn-lg fw-bolder">
+                    View Our Plans
+                </a>
+            </div>
+            <div class="col-lg-5 text-center flicker-btn">
+                <img src="{{ url_for('static', filename='images/scr4.png') }}" alt="KodiAuto Dashboard"
+                    class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="lower-section" style="background-color: var(--warm-cream);">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-12">
+                <h2 class="text-uppercase text-center fw-bold mb-3 text-sage"
+                    style="letter-spacing: 0.5px; font-family: 'Montserrat', sans-serif;">
+                    Maximize Your Cash Flow & <br> Minimize Vacancies
+                </h2>
+            </div>
+            <div class="col-lg-12">
+                <p class="text-muted mb-0 lead" style="font-family: 'Inter', sans-serif; line-height: 1.6;">
+                    Streamline your entire property workflow from a single workspace dashboard. Simplifying your rental
+                    business through seamless automation and reliable property management solutions tailored for modern
+                    landlords.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="gallery-card border-0 shadow-sm"
+                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=compress&cs=tinysrgb&w=600"
+                        alt="Financial Analytics Dashboard" class="img-fluid w-100"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="p-3 text-center">
+                        <h4 class="fw-bold text-uppercase small tracking-wider mb-2"
+                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Real-Time Financials</h4>
+                        <p class="small text-danger-emphasis mb-0">Monitor cash flow variables and deposit metrics
+                            instantly.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gallery-card border-0 shadow-sm"
+                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=compress&cs=tinysrgb&w=600"
+                        alt="Modern Managed Building Structure" class="img-fluid w-100"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="p-3 text-center">
+                        <h5 class="fw-bold text-uppercase small tracking-wider mb-2"
+                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Dynamic Provisions</h5>
+                        <p class="small text-danger-emphasis mb-0">Track active unit structures and vacancy states
+                            dynamically.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gallery-card border-0 shadow-sm"
+                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=compress&cs=tinysrgb&w=600"
+                        alt="Sleek Mobile Tenant Workspace App" class="img-fluid w-100"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="p-3 text-center">
+                        <h5 class="fw-bold text-uppercase small tracking-wider mb-2"
+                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Tenant Onboarding</h5>
+                        <p class="small text-danger-emphasis mb-0">Frictionless digital lease distribution and link
+                            delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<div class="container floating-badge-container">
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4 col-sm-6">
+            <div class="badge-card d-flex flex-column align-items-center" style="background: #FDF8F3; border: 1px solid #EAE1D8; border-radius: 16px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <i class="bi bi-building fs-2 mb-2" style="color: #D97706;"></i>
+                <div class="fw-bold" style="color: #4B5563;">Properties Managed</div>
+                <div class="fs-2 fw-bold" style="color: #1F2937;">{{ total_properties }}+</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="badge-card d-flex flex-column align-items-center" style="background: #FDF8F3; border: 1px solid #EAE1D8; border-radius: 16px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <i class="bi bi-people-fill fs-2 mb-2" style="color: #D97706;"></i>
+                <div class="fw-bold" style="color: #4B5563;">Active Tenants</div>
+                <div class="fs-2 fw-bold" style="color: #1F2937;">{{ total_tenants }}+</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="badge-card d-flex flex-column align-items-center" style="background: #FDF8F3; border: 1px solid #EAE1D8; border-radius: 16px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <i class="bi bi-cash-stack fs-2 mb-2" style="color: #D97706;"></i>
+                <div class="fw-bold" style="color: #4B5563;">Monthly Rent Value</div>
+                <div class="fs-4 fw-bold" style="color: #1F2937;">KSh {{ "{:,}".format(total_rent) }}+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <header class="hero-section">
     <div class="container-fluid p-0">
         <div id="kodiAutoCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
@@ -162,93 +283,6 @@
     </div>
 </header>
 
-<section class="lower-section" style="background-color: var(--warm-cream);">
-    <div class="container">
-        <div class="row align-items-center mb-5">
-            <div class="col-lg-12">
-                <h2 class="text-uppercase text-center fw-bold mb-3 text-sage"
-                    style="letter-spacing: 0.5px; font-family: 'Montserrat', sans-serif;">
-                    Maximize Your Cash Flow & <br> Minimize Vacancies
-                </h2>
-            </div>
-            <div class="col-lg-12">
-                <p class="text-muted mb-0 lead" style="font-family: 'Inter', sans-serif; line-height: 1.6;">
-                    Streamline your entire property workflow from a single workspace dashboard. Simplifying your rental
-                    business through seamless automation and reliable property management solutions tailored for modern
-                    landlords.</p>
-            </div>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="gallery-card border-0 shadow-sm"
-                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=compress&cs=tinysrgb&w=600"
-                        alt="Financial Analytics Dashboard" class="img-fluid w-100"
-                        style="height: 250px; object-fit: cover;">
-                    <div class="p-3 text-center">
-                        <h4 class="fw-bold text-uppercase small tracking-wider mb-2"
-                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Real-Time Financials</h4>
-                        <p class="small text-danger-emphasis mb-0">Monitor cash flow variables and deposit metrics
-                            instantly.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="gallery-card border-0 shadow-sm"
-                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
-                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=compress&cs=tinysrgb&w=600"
-                        alt="Modern Managed Building Structure" class="img-fluid w-100"
-                        style="height: 250px; object-fit: cover;">
-                    <div class="p-3 text-center">
-                        <h5 class="fw-bold text-uppercase small tracking-wider mb-2"
-                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Dynamic Provisions</h5>
-                        <p class="small text-danger-emphasis mb-0">Track active unit structures and vacancy states
-                            dynamically.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="gallery-card border-0 shadow-sm"
-                    style="background: #ffffff; border-radius: 16px; overflow: hidden;">
-                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=compress&cs=tinysrgb&w=600"
-                        alt="Sleek Mobile Tenant Workspace App" class="img-fluid w-100"
-                        style="height: 250px; object-fit: cover;">
-                    <div class="p-3 text-center">
-                        <h5 class="fw-bold text-uppercase small tracking-wider mb-2"
-                            style="font-family: 'Montserrat', sans-serif; color: #fc8342;">Tenant Onboarding</h5>
-                        <p class="small text-danger-emphasis mb-0">Frictionless digital lease distribution and link
-                            delivery.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    </div>
-</section>
-
-<div class="container floating-badge-container">
-    <div class="row justify-content-center g-4">
-        <div class="col-md-3 col-sm-6">
-            <div class="badge-card d-flex flex-column align-items-center">
-                <i class="bi bi-patch-check text-muted fs-3 mb-2"></i>
-                <div class="fw-bold tracking-wide">Best Quality</div>
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="badge-card d-flex flex-column align-items-center">
-                <i class="bi bi-gear-wide-connected text-muted fs-3 mb-2"></i>
-                <div class="fw-bold tracking-wide">Expert Implementation</div>
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="badge-card d-flex flex-column align-items-center">
-                <i class="bi bi-headset text-muted fs-3 mb-2"></i>
-                <div class="fw-bold tracking-wide">Technical Support</div>
-            </div>
-        </div>
-    </div>
-</div>
 
 <section class="steps-section" id="steps">
     <div class="container">
@@ -396,6 +430,7 @@
                         <li><i class="bi bi-check2 text-success me-2"></i> Automated Invoice & Pay Rent system</li>
                         <li><i class="bi bi-check2 text-success me-2"></i> SMS Late Rent Reminders</li>
                         <li><i class="bi bi-check2 text-success me-2"></i> Customized Financial Reports</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Tenant Portal Access</li>
                         <li class="text-decoration-line-through"><i class="bi bi-x text-danger me-2"></i>
                             Multi-Property Admins</li>
                     </ul>
@@ -424,7 +459,7 @@
         </div>
 
         <div class="d-flex justify-content-center mt-2">
-            <a href="{{ url_for('pricing') }}" class="btn btn-lg btn-success flicker-btn">
+            <a href="{{ url_for('pricing') }}" class="btn btn-lg btn-warning flicker-btn">
                 More Pricing Options
             </a>
         </div>

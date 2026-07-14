@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %} Tenant Details {% endblock %}
+{% block content %}
+
+<div class="container" style="margin-top: 120px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1" style="color: #fc8342;">Tenant Details</h2>
+            <p class="text-muted small mb-0">{{ tenant.property_name }} > Unit {{ tenant.unit_number }}</p>
+        </div>
+        <a href="{{ url_for('units') }}" class="btn btn-sm btn-success">
+            <i class="bi bi-arrow-left me-1"></i> Back to Units
+        </a>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        <!-- Tenant Info Card -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h5 class="fw-bold"><i class="bi bi-person-circle me-2" style="color: #fc8342;"></i>{{
+                        tenant.tenant_name }}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Phone Number</label>
+                            <p class="fw-semibold">{{ tenant.phone or '-' }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Email</label>
+                            <p class="fw-semibold">{{ tenant.email or '-' }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">ID / Passport No.</label>
+                            <p class="fw-semibold">{{ tenant.id_number or '-' }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Lease Period</label>
+                            <p class="fw-semibold">
+                                {{ tenant.lease_start_date.strftime('%d %b %Y') if tenant.lease_start_date else '-' }}
+                                to
+                                {{ tenant.lease_end_date.strftime('%d %b %Y') if tenant.lease_end_date else '-' }}
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Deposit</label>
+                            <!-- <p class="fw-semibold text-success">KES {{ "{:,.2f}".format(tenant.deposit_amount or 0) }} -->
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Status</label><br>
+                            {% if tenant.is_active %}
+                            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">Active</span>
+                            {% else %}
+                            <span
+                                class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill">Inactive</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 pb-4">
+                    <!-- <a href="{{ url_for('edit_tenant', tenant_id=tenant.id) }}" class="btn btn-primary"
+                        style="background-color: #fc8342; border-color: #fc8342;">
+                        <i class="bi bi-pencil me-1"></i> Edit Tenant
+                    </a> -->
+                    <a href="{{ url_for('units') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unit + Rent Info Card -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-3 mb-3">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h5 class="fw-bold">Unit Info</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Property:</strong> {{ tenant.property_name }}</p>
+                    <p><strong>Unit No:</strong> {{ tenant.unit_number }}</p>
+                    <p><strong>Monthly Rent:</strong> <span class="text-success fw-bold">KES {{
+                            "{:,.2f}".format(tenant.rent_amount or 0) }}</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

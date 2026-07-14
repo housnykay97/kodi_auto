@@ -10,14 +10,100 @@
             <p class="text-muted">Scale from 3 units to unlimited. Cancel anytime.</p>
         </div>
 
-        <!-- Pricing Cards - Same 4 as homepage -->
-        <div class="row g-4 justify-content-center mb-5">
-            <!-- Copy the 4 cards from previous message here -->
-            <!-- STARTER, GROWTH, BUSINESS, ENTERPRISE -->
+
+        <!-- BILLING TOGGLE -->
+        <div class="d-flex justify-content-center mb-5">
+            <div class="btn-group billing-toggle" role="group">
+                <button type="button" class="btn btn-outline-dark active" id="btn-monthly">Monthly Billing</button>
+                <button type="button" class="btn btn-outline-dark" id="btn-annual">
+                    Annual Billing <span class="save-badge flicker-btn">Click to Save 20%</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PRICING CARDS -->
+        <div class="row g-4 justify-content-center mb-5" id="pricing-cards">
+            <!-- 1. STARTER -->
+            <div class="col-lg-3 col-md-6">
+                <div class="price-card h-100 text-center p-4 border rounded-3">
+                    <h4 class="fw-bold text-uppercase small text-muted">Starter</h4>
+                    <div class="price-amount text-danger-emphasis" data-monthly="Free" data-annual="Free">Free</div>
+                    <p class="text-muted small mb-4">Perfect for landlords with 1-3 units</p>
+                    <ul class="list-unstyled text-start small mb-4">
+                        <li><i class="bi bi-check2 text-success me-2"></i> Up to <strong>3 Units</strong></li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Basic Lease + Receipt Templates</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Manual Rent Recording</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Email Support</li>
+                    </ul>
+                    <a href="/register?sub=starter" class="btn btn-outline-dark w-100 text-uppercase small fw-bold mt-auto">Get
+                        Started</a>
+                </div>
+            </div>
+
+            <!-- 2. GROWTH -->
+            <div class="col-lg-3 col-md-6">
+                <div class="price-card featured h-100 text-center p-4 border-success rounded-3 position-relative">
+                    <div
+                        class="featured-label text-uppercase position-absolute top-0 start-50 translate-middle badge bg-success">
+                        Most Popular</div>
+                    <h4 class="fw-bold text-uppercase small">Growth</h4>
+                    <div class="price-amount" style="font-size: 2.3rem;" data-monthly="3500" data-annual="33600">
+                        Ksh 3,500<span style="font-size: 1rem;">/mo</span>
+                    </div>
+                    <p class="text-muted small mb-4">For managers with up to 25 units</p>
+                    <ul class="list-unstyled text-start small mb-4">
+                        <li><i class="bi bi-check2 text-success me-2"></i> Up to <strong>25 Managed Units</strong></li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Automated Invoices + Pay Bill</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> SMS + WhatsApp Late Reminders</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Financial Reports + Statements</li>
+                    </ul>
+                    <a href="/register?sub=growth"
+                        class="btn btn-terracotta w-100 text-uppercase small fw-bold mt-auto cta-btn">Go Pro</a>
+                </div>
+            </div>
+
+            <!-- 3. BUSINESS -->
+            <div class="col-lg-3 col-md-6">
+                <div class="price-card h-100 text-center p-4 border rounded-3">
+                    <h4 class="fw-bold text-uppercase small text-muted">Business</h4>
+                    <div class="price-amount" style="font-size: 2.3rem;" data-monthly="9500" data-annual="91200">
+                        Ksh 9,500<span style="font-size: 1rem;">/mo</span>
+                    </div>
+                    <p class="text-muted small mb-4">For agencies with 26-100 units</p>
+                    <ul class="list-unstyled text-start small mb-4">
+                        <li><i class="bi bi-check2 text-success me-2"></i> Up to <strong>100 Managed Units</strong></li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> M-Pesa + Card Payments Intergration</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Multi-User Staff Accounts</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Maintenance + Work Order Tracking</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Priority Support + Onboarding</li>
+                    </ul>
+                    <a href="/register?plan=business&billing=monthly"
+                        class="btn btn-outline-dark w-100 text-uppercase small fw-bold mt-auto cta-btn">Scale Up</a>
+                </div>
+            </div>
+
+            <!-- 4. ENTERPRISE -->
+            <div class="col-lg-3 col-md-6">
+                <div class="price-card h-100 text-center p-4 border rounded-3">
+                    <h4 class="fw-bold text-uppercase small text-muted">Enterprise</h4>
+                    <div class="price-amount text-danger-emphasis" style="font-size: 2.3rem;">Custom</div>
+                    <p class="text-muted small mb-4">For 100+ unit portfolios</p>
+                    <ul class="list-unstyled text-start small mb-4">
+                        <li><i class="bi bi-check2 text-success me-2"></i> <strong>Unlimited Units + Properties</strong></li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Everything in Business +</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> API Access + Bank Reconciliation</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Custom Reports + Data Export</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> Dedicated Account Manager</li>
+                        <li><i class="bi bi-check2 text-success me-2"></i> SLA + 24/7 Support</li>
+                    </ul>
+                    <a href="/contact" class="btn btn-outline-dark w-100 text-uppercase small fw-bold mt-auto">Talk to
+                        Sales</a>
+                </div>
+            </div>
         </div>
 
         <!-- COMPARISON TABLE -->
-        <div class="text-center mb-4">
+        <div class="text-center mb-4 mt-5">
             <h2 class="fw-bold">Compare All Features</h2>
             <div class="mx-auto" style="width: 50px; height: 3px; background-color: var(--terracotta);"></div>
         </div>
@@ -71,7 +157,7 @@
                         <td>Up to 5</td>
                         <td>Unlimited</td>
                     </tr>
-                    
+
                     <tr class="table-secondary">
                         <td colspan="5" class="text-start fw-bold">PAYMENTS & BILLING</td>
                     </tr>
@@ -146,6 +232,44 @@
         </div>
     </div>
 </section>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const btnMonthly = document.getElementById('btn-monthly');
+        const btnAnnual = document.getElementById('btn-annual');
+        const priceElements = document.querySelectorAll('.price-amount[data-monthly]');
+        const ctaButtons = document.querySelectorAll('.cta-btn');
+
+        function setBilling(type) {
+            // Toggle button active state
+            btnMonthly.classList.toggle('active', type === 'monthly');
+            btnAnnual.classList.toggle('active', type === 'annual');
+
+            // Update all prices
+            priceElements.forEach(el => {
+                const monthly = el.dataset.monthly;
+                const annual = el.dataset.annual;
+                if (type === 'monthly') {
+                    el.innerHTML = `Ksh ${parseInt(monthly).toLocaleString()}<span style="font-size: 1rem;">/mo</span>`;
+                } else {
+                    const monthlyEquiv = Math.round(annual / 12);
+                    el.innerHTML = `Ksh ${parseInt(annual).toLocaleString()}<span style="font-size: 1rem;">/yr</span><br><small class="text-muted">Ksh ${monthlyEquiv.toLocaleString()}/mo</small>`;
+                }
+            });
+
+            // Update CTA links
+            ctaButtons.forEach(btn => {
+                const url = new URL(btn.href, window.location.origin);
+                url.searchParams.set('billing', type);
+                btn.href = url.toString();
+            });
+        }
+
+        btnMonthly.addEventListener('click', () => setBilling('monthly'));
+        btnAnnual.addEventListener('click', () => setBilling('annual'));
+    });
+</script>
 
 
 {% endblock %}

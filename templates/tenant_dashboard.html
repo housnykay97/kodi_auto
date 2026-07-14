@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="margin-top: 140px;">
+    <h2 class="text-success-emphasis">Welcome, {{ tenant.tenant_name }}</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger-subtle text-success-emphasis fs-5"><b>My Unit</b></div>
+                <div class="card-body">
+                    <p><b>Property:</b> {{ tenant.property_name }}</p>
+                    <p><b>Unit:</b> {{ tenant.unit_number }}</p>
+                    <p><b>Lease:</b> {{ tenant.lease_start_date }} to {{ tenant.lease_end_date }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white"><b>Account Status</b></div>
+                <div class="card-body">
+                    <p><b>Balance Due:</b> KES {{ "{:,.2f}".format(tenant.balance) }}</p>
+                    <p><b>Monthly Rent:</b> KES {{ "{:,.2f}".format(tenant.rent_amount) }}</p>
+                    <!-- <p><b>Deposit:</b> KES {{ "{:,.2f}".format(tenant.deposit_amount) }}</p> -->
+
+                    {% if tenant.balance > 0 %}
+                    <a href="{{ url_for('pay_rent', tenant_id=tenant.id) }}" class="btn btn-success btn-sm w-100">Pay
+                        Rent</a>
+                    {% else %}
+                    <span class="badge bg-info w-100 p-2">Up to date</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

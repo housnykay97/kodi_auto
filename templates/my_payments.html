@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="margin-top: 120px;">
+    <h2 class="text-success-emphasis">My Payment History</h2>
+
+    {% if payments %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Code</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments %}
+            <tr>
+                <td>{{ p.paid_at.strftime('%d %b %Y %H:%M') }}</td>
+                <td>KES {{ "{:,.2f}".format(p.amount_paid) }}</td>
+                <td>{{ p.payment_method }}</td>
+                <td>{{ p.transaction_code }}</td>
+                <td><span class="badge bg-success">{{ p.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info">No payments found yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

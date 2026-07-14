@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="margin-top: 110px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="text-success-emphasis">Water Meter Status - {{ bill_month.strftime('%B %Y') }}</h3>
+        <div>
+            <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#bulkRateModal">
+                <i class="bi bi-pencil-square"></i> Bulk Update Rates
+            </button>
+            <a href="{{ url_for('bulk_add_water_meters') }}" class="btn btn-success btn-sm">
+                <i class="bi bi-plus-circle"></i> Bulk Add Meters
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-bordered mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>Property</th>
+                <th>Unit</th>
+                <th>Status</th>
+                <th>Current Reading</th>
+                <th>Units Used</th>
+                <th>Rate KES/Unit</th>
+                <th>Water Bill</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in units %}
+            <tr class="{% if not u.reading_month %}table-warning{% endif %}">
+                <td>{{ u.property_name }}</td>
+                <td>{{ u.unit_number }}</td>
+                <td>
+                    {% if u.reading_month %}
+                    <span class="badge bg-success">Read</span>
+                    {% else %}
+                    <span class="badge bg-danger">Not Read</span>
+                    {% endif %}
+                </td>
+                <td>{{ u.current_reading or '-' }}</td>
+                <td>{{ u.units_used or '-' }}</td>
+                <td>KES {{ "%.2f"|format(u.rate_per_unit or 0) }}</td>
+                <td>KES {{ "{:,.2f}".format(u.water_bill or 0) }}</td>
+                <td>
+                    {% if not u.rate_per_unit %}
+                    <a href="{{ url_for('add_water_meter', unit_id=u.id) }}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-plus-circle"></i> Add Meter
+                    </a>
+                    {% else %}
+                    <button class="btn btn-sm btn-info" onclick="openMeterModal({{ u.id }})">
+                        <i class="bi bi-droplet-fill"></i> Meter
+                    </button>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('bills') }}" class="btn btn-primary">Generate/Update Bills</a>
+</div>
+
+<!-- Meter Reading Modal -->
+<div class="modal fade" id="meterModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="{{ url_for('save_water_reading') }}" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Water Reading</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="unit_id" id="meter_unit_id">
+
+                    <div class="mb-3">
+                        <label class="form-label">Bill Month</label>
+                        <input type="date" name="reading_month" class="form-control"
+                            value="{{ date.today().replace(day=1).strftime('%Y-%m-%d') }}" readonly>
+                        <small class="text-muted">This will be billed for this month</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Current Meter Reading</label>
+                        <input type="number" step="0.01" name="current_reading" class="form-control"
+                            placeholder="Enter reading from meter" required>
+                        <small class="text-muted">System will auto-calculate units used</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Reading</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bulk Rate Modal -->
+<div class="modal fade" id="bulkRateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="{{ url_for('bulk_update_water_rate') }}" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title">Bulk Update Water Rates</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Select Property</label>
+                        <select name="property_id" class="form-select" required>
+                            {% for p in properties %}
+                            <option value="{{ p.id }}">{{ p.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">New Rate KES/Unit</label>
+                        <input type="number" step="0.01" name="new_rate" class="form-control" placeholder="e.g. 50.00"
+                            required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update All Rates</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openMeterModal(unitId) {
+        document.getElementById('meter_unit_id').value = unitId;
+        var meterModal = new bootstrap.Modal(document.getElementById('meterModal'));
+        meterModal.show();
+    }
+</script>
+
+
+{% endblock %}

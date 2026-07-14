@@ -4,7 +4,7 @@
 
 <div class="container" style="margin-top: 110px;">
 
-    <h3 class="mb-4 text-success-emphasis">Rental Reports</h3>
+    <h2 class="mb-4 text-success-emphasis">Rental Reports</h2>
 
     <!-- Summary Cards -->
     <div class="row mb-4">
@@ -12,7 +12,7 @@
             <div class="card bg-info text-white">
                 <div class="card-body">
                     <h6>Total Collected</h6>
-                    <h3>KES {{ "{:,.0f}".format(total_collected) }}</h3>
+                    <h3>KES {{ "{:,.0f}".format(total_collected or 0) }}</h3>
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
             <div class="card bg-danger text-white">
                 <div class="card-body">
                     <h6>Total Outstanding</h6>
-                    <h3>KES {{ "{:,.0f}".format(total_outstanding) }}</h3>
+                    <h3>KES {{ "{:,.0f}".format(total_outstanding or 0) }}</h3>
                 </div>
             </div>
         </div>
@@ -28,7 +28,7 @@
             <div class="card bg-success text-white">
                 <div class="card-body">
                     <h6>Paid Tenants</h6>
-                    <h3>{{ paid_count }}</h3>
+                    <h3>{{ paid_count or 0 }}</h3>
                 </div>
             </div>
         </div>
@@ -36,7 +36,7 @@
             <div class="card bg-warning text-dark">
                 <div class="card-body">
                     <h6>Overdue Tenants</h6>
-                    <h3>{{ overdue_count }}</h3>
+                    <h3>{{ overdue_count or 0 }}</h3>
                 </div>
             </div>
         </div>
@@ -55,24 +55,76 @@
             </tr>
         </thead>
         <tbody>
-            {% for row in monthly_report %}
+            {% for row in monthly_data %}
             <tr>
-                <td>{{ row[0] }}</td>
-                <td>KES {{ "{:,.0f}".format(row[1]) }}</td>
-                <td>KES {{ "{:,.0f}".format(row[2]) }}</td>
-                <td>KES {{ "{:,.0f}".format(row[3]) }}</td>
-                <td>
-                    {% set rate = (row[2] / row[1] * 100) if row[1] > 0 else 0 %}
-                    <div class="progress" style="height: 20px;">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: {{ rate }}%;">
-                            {{ "%.1f"|format(rate) }}%
-                        </div>
-                    </div>
-                </td>
+                <td>{{ row.month_name }}</td>
+                <td>KES {{ "{:,.0f}".format(row.expected_rent) }}</td>
+                <td>KES {{ "{:,.0f}".format(row.collected) }}</td>
+                <td>KES {{ "{:,.0f}".format(row.balance) }}</td>
+                <td>{{ row.collection_rate }}%</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No data for this month</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
+    <!-- Chart -->
+    <h4 class="mb-3 mt-5">Collection Trend</h4>
+    <div class="card p-3">
+        <canvas id="collectionsChart" height="100"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('collectionsChart').getContext('2d');
+
+            // Let Jinja dump the whole list as JSON. No loop breaking
+            const monthlyData = {{ monthly_data_chart| tojson }}; 
+
+        const labels = monthlyData.map(row => row.month_name);
+        const expectedData = monthlyData.map(row => row.expected_rent);
+        const collectedData = monthlyData.map(row => row.collected);
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Expected Rent',
+                        data: expectedData,
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Collected',
+                        data: collectedData,
+                        borderColor: 'rgba(40, 167, 69, 1)',
+                        backgroundColor: 'rgba(40, 167, 69, 0.2)',
+                        tension: 0.3,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: v => 'KES ' + v.toLocaleString() }
+                    }
+                }
+            }
+        });
+});
+    </script>
 
     <!-- Property Breakdown Table -->
     <h4 class="mb-3 mt-5">Collections by Property</h4>
@@ -87,18 +139,23 @@
             </tr>
         </thead>
         <tbody>
-            {% for prop in property_report %}
+            {% for row in property_data %}
             <tr>
-                <td>{{ prop[0] }}</td>
-                <td>{{ prop[1] }}</td>
-                <td>KES {{ "{:,.0f}".format(prop[2]) }}</td>
-                <td>KES {{ "{:,.0f}".format(prop[3]) }}</td>
-                <td>KES {{ "{:,.0f}".format(prop[4]) }}</td>
+                <td>{{ row.property_name }}</td>
+                <td>{{ row.units }}</td>
+                <td>KES {{ "{:,.0f}".format(row.expected) }}</td>
+                <td>KES {{ "{:,.0f}".format(row.collected) }}</td>
+                <td>KES {{ "{:,.0f}".format(row.outstanding) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No properties found</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 
 </div>
+
 
 {% endblock %}

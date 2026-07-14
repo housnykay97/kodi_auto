@@ -2,14 +2,28 @@
 {% block title %} Units Management {% endblock %}
 {% block content %}
 
-
 <div class="container" style="margin-top: 120px;">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-1" style="color:  #fc8342;">Rental Units Inventory</h2>
-            <p class="text-muted small mb-0">Manage individual unit pricing, properties, and current vacancy statuses.
-            </p>
+            {% if property %}
+            <h2 class="fw-bold mb-1" style="color:  #fc8342;">Units for: {{ property.property_name }}</h2>
+            <p class="text-muted small mb-0">{{ property.location }} </p>
+            {% else %}
+            <h2 class="fw-bold mb-1" style="color:  #fc8342;">All Units</h2>
+            <p class="text-muted small mb-0">View and manage all units across your properties</p>
+            {% endif %}
         </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-primary" style="background-color: #fc8342; border-color: #fc8342;"
+                data-bs-toggle="modal" data-bs-target="#addUnitModal">
+                <i class="bi bi-plus-circle me-1"></i> Add New Unit
+            </button>
+
+            <a href="{{ url_for('properties') }}" class="btn btn-sm btn-success"> <i class="bi bi-arrow-left me-1"></i>
+                Back to Properties</a>
+
+        </div>
+
     </div>
 </div>
 
@@ -19,39 +33,119 @@
             <thead class="table-light text-secondary">
                 <tr>
                     <th>Unit ID</th>
-                    <th>Property ID</th>
+                    <th>Property</th> <!-- Changed from Property ID -->
                     <th>Unit Number</th>
                     <th>Monthly Rent</th>
                     <th>Occupancy Status</th>
+                    <th>Tenant</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
-                {% for unit in unit_data %}
+                {% for unit in units or unit_data %} <!-- Changed from unit_data -->
                 <tr>
-                    <td><span class="text-muted fw-semibold">#{{ unit[0] }}</span></td>
-                    <td><span class="badge bg-secondary opacity-75">Property Key: {{ unit[1] }}</span></td>
-                    <td class="fw-bold text-dark">{{ unit[2] }}</td>
+                    <td><span class="text-muted fw-semibold">#{{ unit.id }}</span></td>
+                    <td><span class="badge bg-secondary opacity-75">{{ unit.property_name }}</span></td>
+                    <!-- Show name not ID -->
+                    <td class="fw-bold text-dark">{{ unit.unit_number }}</td>
                     <td>
-                        <span class="text-success fw-medium">KES {{ "{:,.2f}".format(unit[3]) }}</span>
+                        <span class="text-success fw-medium">KES {{ "{:,.2f}".format(unit.rent_amount or 0) }}</span>
                     </td>
                     <td>
-                        {% if unit[4] == True %}
+                        {% if unit.tenant_name %}
                         <span
-                            class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-semibold border border-danger-subtle">
+                            class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-semibold border-danger-subtle">
                             <i class="bi bi-person-fill me-1"></i> Occupied
                         </span>
                         {% else %}
                         <span
-                            class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-semibold border border-success-subtle">
+                            class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-semibold border-success-subtle">
                             <i class="bi bi-house-check me-1"></i> Available
                         </span>
                         {% endif %}
                     </td>
+                    <td>
+                        {% if unit.tenant_name %}
+                        {{ unit.tenant_name }}
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1 flex-wrap">
+                            {% if not unit.tenant_name %}
+                            <a href="{{ url_for('tenants') }}" class="btn btn-sm btn-success">Assign Tenant</a>
+                            {% else %}
+                            <a href="{{ url_for('view_tenant', tenant_id=unit.tenant_id) }}"
+                                class="btn btn-sm btn-info">View Tenant</a>
+                            {% endif %}
+                        </div>
+                    </td>
                 </tr>
+
                 {% endfor %}
             </tbody>
         </table>
     </div>
 </div>
+
+<!-- Add New Unit Modal -->
+<div class="modal fade" id="addUnitModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('add_unit') }}">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Unit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Property</label>
+                        <select name="property_id" class="form-select" required>
+                            <option value="">-- Choose Property --</option>
+                            {% for prop in properties %}
+                            <option value="{{ prop.id }}">{{ prop.property_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Unit Number</label>
+                        <input type="text" name="unit_number" class="form-control" placeholder="e.g. B6" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Monthly Rent (KES)</label>
+                        <input type="number" name="bulk_rent" class="form-control" placeholder="50000" required>
+                    </div>
+
+                    <!-- NEW FIELDS -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Maintenance Fee (KES)</label>
+                            <input type="number" name="bulk_maint" class="form-control" value="1000" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Security Fee (KES)</label>
+                            <input type="number" name="bulk_security" class="form-control" value="1500" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Garbage Fee (KES)</label>
+                        <input type="number" name="bulk_garbage" class="form-control" value="500">
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Unit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 
 {% endblock %}

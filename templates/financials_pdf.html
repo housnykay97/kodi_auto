@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            font-size: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Financials Report</h2>
+    <p>Generated on: {{ date }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Tenant</th>
+                <th>Property/Unit</th>
+                <th>Bill</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments_data %}
+            <tr>
+                <td>{{ p.tenant_name }}</td>
+                <td>{{ p.prop_unit }}</td>
+                <td>KES {{ "{:,.0f}".format(p.total_amount) }}</td>
+                <td>KES {{ "{:,.0f}".format(p.amount_paid) }}</td>
+                <td>KES {{ "{:,.0f}".format(p.balance) }}</td>
+                <td>{{ p.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>

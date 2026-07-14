@@ -124,7 +124,7 @@
 </style>
 
 <div class="register-wrap">
-    <form class="register-box" method="post" action="/register">
+    <form class="register-box" method="post" action="/register?sub={{ subscription }}">
         {{ form.hidden_tag() if form }}
 
         <h4 class="text-center fw-bold" style="color: #fc7932;">CREATE ACCOUNT</h4>

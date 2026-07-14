@@ -44,11 +44,12 @@
                         {% if properties_data %}
                         {% for property in properties_data %}
                         <tr>
-                            <td class="fw-bold text-secondary">#{{ property[0] }}</td>
-                            <td class="fw-semibold text-dark">{{ property[2] }}</td>
-                            <td><i class="fa-solid fa-location-dot text-muted me-2"></i>{{ property[3] }}</td>
+                            <td class="fw-bold text-secondary">#{{ property.id }}</td>
+                            <td class="fw-semibold text-dark">{{ property.property_name }}</td>
+                            <td><i class="fa-solid fa-location-dot text-muted me-2"></i>{{ property.location }}</td>
                             <td class="text-end">
-                                <a href="/units/{{ property[0] }}" class="btn btn-sm btn-outline-secondary px-3">View
+                                <a href="{{ url_for('view_units', property_id=property.id) }}"
+                                    class="btn btn-sm btn-info px-3">View
                                     Units</a>
                             </td>
                         </tr>
@@ -71,7 +72,7 @@
 
 <!-- Add Property Modal -->
 <div class="modal fade" id="addPropertyModal" tabindex="-1" aria-labelledby="addPropertyModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-xl"> <!-- made xl for more space -->
         <div class="modal-content border-0 shadow-lg">
             <div class="modal-header border-bottom-0 pt-4 px-4">
                 <h5 class="modal-title fw-bold" id="addPropertyModalLabel">Add a New Property / Building</h5>
@@ -92,22 +93,79 @@
                     </div>
 
                     <hr>
-                    <h6 class="fw-bold mb-3">Units</h6>
-                    <div id="units-container">
-                        <div class="row g-2 mb-2 unit-row">
-                            <div class="col">
-                                <input type="text" name="unit_name[]" class="form-control"
-                                    placeholder="Unit Name (e.g. A1)" required>
-                            </div>
-                            <div class="col">
-                                <input type="number" name="unit_rent[]" class="form-control" placeholder="Rent"
-                                    required>
-                            </div>
+                    <h6 class="fw-bold mb-2">Bank Details for Rent Payments</h6>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <input type="text" name="bank_name" class="form-control"
+                                placeholder="Bank Name e.g. Equity Bank" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" name="branch" class="form-control" placeholder="Branch e.g. Ngong Road">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" name="account_name" class="form-control" placeholder="Account Name">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" name="account_number" class="form-control" placeholder="Account Number"
+                                required>
                         </div>
                     </div>
 
+                    <hr>
+                    <h6 class="fw-bold mb-2">Bulk Add Units</h6>
+                    <div class="row g-2 mb-3 p-3 bg-light rounded">
+                        <div class="col-md-2">
+                            <label class="form-label small">From</label>
+                            <input type="number" name="bulk_start" class="form-control" placeholder="1" value="1">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">To</label>
+                            <input type="number" name="bulk_end" class="form-control" placeholder="20" value="20">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Prefix</label>
+                            <input type="text" name="bulk_prefix" class="form-control" placeholder="A" value="A">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Rent</label>
+                            <input type="number" name="bulk_rent" class="form-control" placeholder="50000">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Maintenance</label>
+                            <input type="number" name="bulk_maint" class="form-control" value="1000">
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="button" class="btn btn-sm btn-primary w-100" onclick="bulkAddUnits()">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate
+                            </button>
+                        </div>
+                        <div class="col-md-2 mt-2">
+                            <label class="form-label small">Security</label>
+                            <input type="number" name="bulk_security" class="form-control" value="1500">
+                        </div>
+                        <div class="col-md-2 mt-2">
+                            <label class="form-label small">Garbage</label>
+                            <input type="number" name="bulk_garbage" class="form-control" value="500">
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-3">Units</h6>
+                    <!-- Column Headers -->
+                    <div class="row g-2 mb-1 px-2">
+                        <div class="col-md-2"><small class="fw-semibold text-muted">Unit</small></div>
+                        <div class="col-md-2"><small class="fw-semibold text-muted">Rent</small></div>
+                        <div class="col-md-2"><small class="fw-semibold text-muted">Maintenance Fee</small></div>
+                        <div class="col-md-2"><small class="fw-semibold text-muted">Security</small></div>
+                        <div class="col-md-2"><small class="fw-semibold text-muted">Garbage</small></div>
+                        <div class="col-md-2"></div>
+                    </div>
+
+                    <div id="units-container">
+                        <!-- rows will be generated here -->
+                    </div>
+
                     <button type="button" class="btn btn-sm btn-outline-primary mb-3" onclick="addUnitField()">
-                        <i class="fa-solid fa-plus"></i> Add Another Unit
+                        <i class="fa-solid fa-plus"></i> Add Single Unit
                     </button>
 
                     <div class="d-flex gap-2 justify-content-end mt-3">
@@ -123,21 +181,67 @@
                         const div = document.createElement('div');
                         div.className = 'row g-2 mb-2 unit-row';
                         div.innerHTML = `
-        <div class="col">
-            <input type="text" name="unit_name[]" class="form-control" placeholder="Unit Name" required>
-        </div>
-        <div class="col">
-            <input type="number" name="unit_rent[]" class="form-control" placeholder="Rent" required>
-        </div>
-    `;
+                            <div class="col-md-2">
+                                <input type="text" name="unit_name[]" class="form-control" placeholder="1A" required>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="number" name="unit_rent[]" class="form-control" placeholder="50000" required>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="number" name="maintenance_fee[]" class="form-control" placeholder="1000" value="1000">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="number" name="security_fee[]" class="form-control" placeholder="1500" value="1500">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="number" name="garbage_fee[]" class="form-control" placeholder="500" value="500">
+                            </div>
+                            <div class="col-md-2">
+                                <button type="button" class="btn btn-sm btn-outline-danger w-100" onclick="this.parentElement.parentElement.remove()">X</button>
+                            </div>
+                        `;
                         container.appendChild(div);
                     }
+
+                    function bulkAddUnits() {
+                        const prefix = document.querySelector('input[name="bulk_prefix"]').value;
+                        const start = parseInt(document.querySelector('input[name="bulk_start"]').value);
+                        const end = parseInt(document.querySelector('input[name="bulk_end"]').value);
+                        const rent = document.querySelector('input[name="bulk_rent"]').value;
+                        const maint = document.querySelector('input[name="bulk_maint"]').value;
+                        const security = document.querySelector('input[name="bulk_security"]').value;
+                        const garbage = document.querySelector('input[name="bulk_garbage"]').value;
+
+                        if (!prefix || isNaN(start) || isNaN(end)) {
+                            alert("Please fill Prefix, From and To");
+                            return;
+                        }
+
+                        for (let i = start; i <= end; i++) {
+                            const container = document.getElementById('units-container');
+                            const div = document.createElement('div');
+                            div.className = 'row g-2 mb-2 unit-row';
+                            div.innerHTML = `
+                                <div class="col-md-2"><input type="text" name="unit_name[]" class="form-control" value="${prefix}${i}" required></div>
+                                <div class="col-md-2"><input type="number" name="unit_rent[]" class="form-control" value="${rent}" required></div>
+                                <div class="col-md-2"><input type="number" name="maintenance_fee[]" class="form-control" value="${maint}"></div>
+                                <div class="col-md-2"><input type="number" name="security_fee[]" class="form-control" value="${security}"></div>
+                                <div class="col-md-2"><input type="number" name="garbage_fee[]" class="form-control" value="${garbage}"></div>
+                                <div class="col-md-2"><button type="button" class="btn btn-sm btn-outline-danger w-100" onclick="this.parentElement.parentElement.remove()">X</button></div>
+                            `;
+                            container.appendChild(div);
+                        }
+                    }
+
+                    // Auto generate 1 row on open so it's not empty
+                    document.addEventListener('DOMContentLoaded', function () {
+                        if (document.getElementById('units-container').children.length === 0) {
+                            addUnitField();
+                        }
+                    });
                 </script>
-
-
             </div>
         </div>
     </div>
 </div>
-
 {% endblock %}

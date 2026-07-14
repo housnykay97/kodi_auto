@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="margin-top: 100px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-success-emphasis">Monthly Bills</h2>
+        <span class="badge bg-primary">Bills for {{ current_month.strftime('%B %Y') if current_month else 'Current
+            Month' }}</span>
+    </div>
+
+    {% if bills %}
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tenant</th>
+                        <th>Unit</th>
+                        <th>Bill Breakdown</th>
+                        <th><b>Total</b></th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bill in bills %}
+                    <tr>
+                        <td>{{ bill.tenant_name }}</td>
+                        <td>{{ bill.unit_number }}</td>
+
+                        <!-- NEW BREAKDOWN COLUMN -->
+                        <td style="font-size: 0.9rem;">
+                            Rent: Ksh {{ "{:,.0f}".format(bill.rent_amount|default(0)) }}<br>
+                            Water: Ksh {{ "{:,.0f}".format(bill.water_bill|default(0)) }}
+                            {% if bill.water_bill > 0 %}<span class="badge bg-info">New</span>{% endif %}<br>
+                            Maint: Ksh {{ "{:,.0f}".format(bill.maintenance_fee|default(0)) }}<br>
+                            Security: Ksh {{ "{:,.0f}".format(bill.security_fee|default(0)) }}<br>
+                            Garbage: Ksh {{ "{:,.0f}".format(bill.garbage_fee|default(0)) }}<br>
+
+                            {% if bill.notes and 'Deposit' in bill.notes %}
+                            <span class="text-primary fw-bold">
+                                Deposit: Ksh {{ "{:,.0f}".format(bill.total_amount - bill.rent_amount - bill.water_bill
+                                - bill.maintenance_fee - bill.security_fee - bill.garbage_fee - bill.other_payments) }}
+                            </span><br>
+                            {% endif %}
+
+                            {% if bill.other_payments > 0 %}
+                            Other: Ksh {{ "{:,.0f}".format(bill.other_payments) }}<br>
+                            {% endif %}
+                        </td>
+
+                        <td><b>Ksh {{ "{:,.0f}".format(bill.total_amount) }}</b></td>
+                        <td class="text-success">Ksh {{ "{:,.0f}".format(bill.paid_amount|default(0)) }}</td>
+                        <!-- NEW -->
+                        <td class="text-danger">Ksh {{ "{:,.0f}".format(bill.balance|default(0)) }}</td> <!-- NEW -->
+                        <td>{{ bill.due_date.strftime('%d %b %Y') }}</td>
+                        <td>
+                            {% if bill.status == 'paid' %}
+                            <span class="badge bg-success">FullyPaid</span>
+                            {% elif bill.status == 'partially_paid' %}
+                            <span class="badge bg-warning text-dark">Partial</span>
+                            {% elif bill.status == 'overdue' %}
+                            <span class="badge bg-danger">Overdue</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Unpaid</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if bill.status != 'paid' %}
+                            <form action="{{ url_for('mark_paid', bill_id=bill.id) }}" method="POST"
+                                style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-success">Mark Paid</button>
+                            </form>
+                            {% else %}
+                            <span class="badge bg-success">FullyPaid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <td colspan="3" class="text-end"><b>Total Expected:</b></td>
+                        <td><b>Ksh {{ "{:,.0f}".format(bills|sum(attribute='total_amount')) }}</b></td>
+                        <td><b>Ksh {{ "{:,.0f}".format(bills|sum(attribute='paid_amount')) }}</b></td> <!-- NEW -->
+                        <td colspan="4"><b>Ksh {{ "{:,.0f}".format(bills|sum(attribute='balance')) }}</b></td>
+                        <!-- NEW -->
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">No bills found for this month. They will auto-generate when you refresh.</div>
+    {% endif %}
+</div>
+{% endblock %}

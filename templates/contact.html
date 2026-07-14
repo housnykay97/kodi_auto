@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-4">
+                    <h1 class="fw-bold text-success-emphasis">Enterprise & Custom Plans</h1>
+                    <p class="text-muted">For property developers, REITs, and portfolios with 100+ units. Get a custom quote in 24hrs.</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('enterprise_submit') }}" class="border rounded-3 p-4 shadow-sm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Full Name *</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Company Name *</label>
+                            <input type="text" name="company" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Work Email *</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone Number *</label>
+                            <input type="tel" name="phone" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Total Units Managed *</label>
+                            <select name="units" class="form-select" required>
+                                <option value="">Select...</option>
+                                <option>100 - 250</option>
+                                <option>251 - 500</option>
+                                <option>501 - 1000</option>
+                                <option>1000+</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Number of Properties</label>
+                            <input type="number" name="properties" class="form-control" placeholder="e.g. 12">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">What do you need? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="needs" value="API Integration">
+                                <label class="form-check-label">API + Bank Reconciliation</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="needs" value="M-Pesa Paybill">
+                                <label class="form-check-label">M-Pesa Paybill Setup</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="needs" value="Data Migration">
+                                <label class="form-check-label">Data Migration from Excel/Other Software</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="needs" value="Staff Training">
+                                <label class="form-check-label">On-site Staff Training</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Tell us about your portfolio</label>
+                            <textarea name="message" class="form-control" rows="4" placeholder="Current challenges, timeline, budget range..."></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-terracotta btn-lg w-100 text-uppercase fw-bold">Request Custom Quote</button>
+                        </div>
+                    </div>
+                    <p class="text-muted small mt-3">* We respond within 1 business day. Your data is secure.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

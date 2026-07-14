@@ -5,27 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> {% block title %} {% endblock %}</title>
-    
+
     <!-- 1. Fonts + Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
-    
+
     <!-- 2. Bootstrap 5.3.8 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!-- 3. DataTables BS5 CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.7/css/dataTables.bootstrap5.css">
-    
+
     <!-- 4. CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- 5. Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 </head>
 
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="/"><i class="fa-solid fa-house fa-xl"
+            <a class="navbar-brand fw-bold" href="/"><i class="fa-solid fa-house fa-xl fa-beat"
                     style="color: #fc8342;"></i><span class="display-6" style="color: #fc8342;">kodi</span><span
                     class="display-6">Auto</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -39,10 +43,10 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="/">Home</a>
                     </li>
+                    {% if not session.email %}
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="#steps">About</a>
                     </li>
-                    {% if not session.email %}
                     <li class="nav-item">
                         <a class="nav-link" href="/login">Login</a>
                     </li>
@@ -54,14 +58,18 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/register" mb-2 d-inline-block>
-                            <span class="badge text-bg-danger bg-opacity-75 text-white px-3 py-2 text-uppercase fs-10 flicker-btn"
+                            <span
+                                class="badge text-bg-danger text-white fw-bolder px-3 py-2 text-uppercase fs-12 flicker-btn"
                                 style="letter-spacing: 2px;">
                                 Try it for Free </span> </a>
                     </li>
-
                     {% else %}
+                    {% if session['role'] == 'landlord' %}
                     <li class="nav-item">
                         <a class="nav-link" href="/properties">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/units">Units</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/tenants">Tenants</a>
@@ -76,12 +84,26 @@
                         <a class="nav-link" href="/reports">Reports</a>
                     </li>
                     <li class="nav-item">
+                        <a href="{{ url_for('water_status') }}"
+                            class="nav-link {% if request.endpoint == 'water_status' %}active{% endif %}">
+                            <i class="bi bi-droplet"></i> Water Readings
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if session['role'] == 'tenant' %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">My Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/my_payments">Payment History</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
                         <a class="nav-link" href="/logout">Logout</a>
                     </li>
                     {% endif %}
                 </ul>
             </div>
-
         </div>
     </nav>
 
@@ -119,6 +141,10 @@
                     <h5 class="footer-heading mb-3">KODI AUTO</h5>
                     <p class="small text-white-50">Simplifying your rental business through seamless automation and
                         reliable property management solutions tailored for modern landlords.</p>
+                    <ul class="list-unstyled small">
+                        <li><a href="/contact" class="footer-link">Enterprise & Custom Plans</a></li>
+                    </ul>
+
                     <ul class="list-unstyled social-icons-container">
                         <a href="https://www.tiktok.com/" target="_blank"><i
                                 class="fa-brands fa-tiktok fa social-icon"></i></a>
@@ -136,7 +162,7 @@
                     <h5 class="footer-heading text-uppercase mb-3">Offerings</h5>
                     <ul class="list-unstyled d-flex flex-column gap-2 small">
                         <li><a href="/" class="footer-link">Home Portfolio</a></li>
-                        <li><a href="/features" class="footer-link">Pricing</a></li>
+                        <li><a href="/pricing" class="footer-link">Pricing</a></li>
                         <li><a href="/features" class="footer-link">Core Features</a></li>
                         <li><a href="/features" class="footer-link">Properties We Manage</a></li>
                         <li><a href="/support" class="footer-link">Client Support Desk</a></li>
@@ -170,22 +196,67 @@
 
 
 
-  <!-- JS at bottom -->
-  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <!-- JS at bottom -->
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 
-  <!-- BS JS + Popper -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> 
-  <script src="https://cdn.datatables.net/2.3.7/js/dataTables.js"></script>
-  <script src="https://cdn.datatables.net/2.3.7/js/dataTables.bootstrap5.js"></script>
-  
-  <!-- chart.js cdn -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script> 
+    <!-- BS JS + Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.7/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.3.7/js/dataTables.bootstrap5.js"></script>
+
+    <!-- chart.js cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 
     <script>
         new DataTable('#example');
     </script>
+
+    <!-- WELCOME POPUP MODAL -->
+    <div class="modal fade" id="welcomePopup" tabindex="-1" aria-labelledby="welcomePopupLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0" style="background: var(--terracotta); color: white;">
+                    <h5 class="modal-title fw-bold" id="welcomePopupLabel">Stop Doing Rent the Hard Way</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <h4 class="fw-bold mb-3">Are you tired of manual recording, tracking, and rent collection?</h4>
+                    <p class="text-muted">Try out <span class="text-success-emphasis fw-bold">KodiAuto</span> so we can
+                        help you manage your units, automate M-Pesa, and get paid on time.</p>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="{{ url_for('register') }}"
+                            class="btn btn-terracotta btn-lg text-uppercase fw-bold">Register Now</a>
+                        <a href="{{ url_for('pricing') }}" class="btn btn-outline-dark">View Our Plans</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Only show on homepage
+            if (window.location.pathname === '/') {
+                // Check if user already saw it this week
+                if (!localStorage.getItem('kodiPopupShown')) {
+                    var myModal = new bootstrap.Modal(document.getElementById('welcomePopup'));
+
+                    // Show after 3 seconds
+                    setTimeout(function () {
+                        myModal.show();
+                    }, 3000);
+
+                    // Remember we showed it for 7 days
+                    localStorage.setItem('kodiPopupShown', 'true');
+                    setTimeout(() => localStorage.removeItem('kodiPopupShown'), 7 * 24 * 60 * 60 * 1000);
+                }
+            }
+        });
+    </script>
+
 </body>
 
 </html>
-
